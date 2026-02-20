@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Story ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* BASIC STYLING */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEART DECORATION */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4757;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity:1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity:0; }
+    }
+
+    /* GAME CARD */
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      z-index: 1;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    #question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #ff6b81;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+
+    #progress {
+      height: 8px;
+      background: #ddd;
+      border-radius: 10px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    #bar {
+      height: 100%;
+      width: 0%;
+      background: #ff4757;
+      transition: width 0.5s ease;
+    }
+
+    #memory {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #333;
+      min-height: 20px;
+    }
+
+    /* VIDEO SCREEN */
+    #videoContainer {
+      display: none;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    video {
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 90%;
+      height: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- HEARTS DECORATION -->
+<script>
+  // Create floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+<!-- GAME CARD -->
+<div class="card">
+  <h1 id="title">Pag nasagutan mo lahat may makeup ka:> 💖</h1>
+  <p id="question">Click start ❤️</p>
+
+  <input id="answer" placeholder="Type your answer..." />
+  <button onclick="submitAnswer()">Submit</button>
+  <br>
+  <button onclick="startGame()">Start</button>
+
+  <div id="memory"></div>
+
+  <div id="progress">
+    <div id="bar"></div>
+  </div>
+</div>
+
+<!-- VIDEO ENDING -->
+<div id="videoContainer">
+  <video id="finalVideo" width="320" controls autoplay>
+    <source src="WIN_20260220_08_28_11_Pro.mp4" type="video/mp4">
+  </video>
+  <h2>I love you forever ❤️💍</h2>
+</div>
+
+<script>
+
+let step = 0;
+
+let questions = [
+  { q: "What grade did we first meet", a: ["3", "grade 3"], msg: "Grade 3… ang tagal na natin 😭❤️" },
+  { q: "Where did we first talk?", a: ["smei", "school"], msg: "Doon nagsimula lahat 💖" },
+  { q: "What is my favorite food?", a: ["tocino"], msg: "Of course, tocino lover 😋" },
+  { q: "What is my favourite color?", a: ["blue"], msg: "Blue like my calm when I'm with you 💙" },
+  { q: "Do you love me? (yes or no)", a: ["yes"], msg: "Awww I knew it 😭❤️" },
+  { q: "My nickname for you?", a: ["luka", "baboy"], msg: "Cute mo talaga 😆💖" },
+  { q: "Your favorite thing about me?", a: ["funny", "handsome", "pogi"], msg: "Syempre pogi 😎❤️" },
+  { q: "Saan tayo una nag bembangan?", a: ["bahay namin", "our house"], msg: "HAHA unforgettable 😂❤️" },
+  { q: "Sino unang nag firstmove?", a: ["me", "ako"], msg: "Ako talaga yan 😎🔥" },
+  { q: "Do I love you forever?", a: ["yes"], msg: "Always and forever ❤️💍" }
+];
+
+function startGame(){
+  step = 0;
+  showQuestion();
+}
+
+function showQuestion(){
+  if(step >= questions.length){
+    document.querySelector(".card").style.display = "none";
+    document.getElementById("videoContainer").style.display = "block";
+    let video = document.getElementById("finalVideo");
+    video.play();
+    return;
+  }
+
+  document.getElementById("question").innerText = questions[step].q;
+  document.getElementById("answer").value = "";
+
+  let progress = (step / questions.length) * 100;
+  document.getElementById("bar").style.width = progress + "%";
+}
+
+function submitAnswer(){
+  let input = document.getElementById("answer").value.toLowerCase().trim();
+  let correct = questions[step].a;
+  let isCorrect = correct.some(ans => input.includes(ans));
+
+  if(isCorrect){
+    document.getElementById("memory").innerText = questions[step].msg;
+    step++;
+    setTimeout(showQuestion, 1000);
+  } else {
+    document.getElementById("memory").innerText = "Try again 😝";
+  }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("answer").addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    submitAnswer();
+  }
+});
+
+</script>
+</body>
+</html>
